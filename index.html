@@ -1,191 +1,849 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>استراتژی جهانی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age of History III - نسخه وب (ساده)</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#16385a;font-family:system-ui,Tahoma,sans-serif;color:#fff;touch-action:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-[hidden]{display:none!important}
-#top{position:fixed;top:0;left:0;right:0;direction:ltr;padding:calc(env(safe-area-inset-top) + 4px) 12px 4px 8px;background:rgba(8,20,35,.88);display:flex;align-items:center;gap:14px;font-size:14px;z-index:5}
-#top b{margin-left:auto;font-weight:600}
-#top button{padding:4px 12px}
-#fl{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #ffd54f}
-#intro{position:fixed;top:0;left:0;right:0;padding:12px;text-align:center;background:rgba(8,20,35,.88);z-index:5;font-size:14px}
-#side{position:fixed;left:0;top:50px;bottom:0;width:56px;padding:6px;background:rgba(8,20,35,.85);display:flex;flex-direction:column;gap:8px;z-index:5}
-#side button{padding:6px;background:#263c52;font-size:22px;line-height:1}
-#side svg{width:26px;height:26px;display:block;margin:auto}
-#menu{position:fixed;right:0;top:50px;bottom:0;width:min(300px,45vw);overflow:auto;background:rgba(8,20,35,.94);padding:10px;z-index:6}
-.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.tabs{display:flex;gap:4px;margin-bottom:8px}.tabs button{flex:1;padding:8px 2px;font-size:12px}
-.it{display:flex;justify-content:space-between;width:100%;margin-bottom:6px;background:#263c52}.it.on{background:#2e7d32}
-#hint{position:fixed;top:54px;left:50%;transform:translateX(-50%);background:rgba(8,20,35,.94);padding:8px 12px;border-radius:12px;z-index:6;font-size:14px;white-space:nowrap}
-#toast{position:fixed;top:104px;left:50%;transform:translateX(-50%);background:#b71c1c;padding:8px 14px;border-radius:10px;z-index:9}
-#rot{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#16385a;z-index:99;font-size:18px;text-align:center;padding:20px}
-@media(orientation:portrait){#rot{display:flex}}
-button{font:inherit;background:#2e7d32;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
-button.g{background:#455a64}
-#panel{position:fixed;left:64px;width:min(420px,60vw);bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:rgba(8,20,35,.94);border-radius:16px 16px 0 0;transform:translateY(110%);transition:transform .2s;z-index:5}
-#panel.on{transform:none}
-#panel h3{margin:0 0 2px;font-size:18px}
-#panel p{margin:0 0 12px;opacity:.75;font-size:14px}
-#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#16385a;z-index:9;text-align:center;padding:20px}
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+  }
+  
+  #top-bar {
+    height: 52px;
+    background: linear-gradient(180deg, #1a2332 0%, #121820 100%);
+    border-bottom: 2px solid #2d3a4f;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    z-index: 100;
+  }
+  
+  .resource {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .resource span { color: #f0c14b; }
+  .resource .label { color: #8b9bb4; font-weight: 400; font-size: 13px; }
+  
+  #year-display {
+    margin-right: auto;
+    background: #243044;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #7dd3fc;
+    border: 1px solid #3b4d66;
+  }
+  
+  #main {
+    display: flex;
+    height: calc(100vh - 52px);
+  }
+  
+  #map-container {
+    flex: 1;
+    position: relative;
+    background: #0a1628;
+    overflow: hidden;
+  }
+  
+  #game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+  
+  #side-panel {
+    width: 320px;
+    background: linear-gradient(180deg, #151c27 0%, #0f141c 100%);
+    border-left: 2px solid #2d3a4f;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  
+  .panel-section {
+    padding: 14px 16px;
+    border-bottom: 1px solid #1e2a3a;
+  }
+  
+  .panel-title {
+    font-size: 13px;
+    color: #8b9bb4;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .country-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .country-color {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: 2px solid #fff3;
+  }
+  
+  .country-name {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+    font-size: 14px;
+  }
+  
+  .stat-row .val { color: #f0c14b; font-weight: 600; }
+  
+  button.action-btn {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+    color: white;
+  }
+  .btn-primary:hover { filter: brightness(1.15); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  .btn-war {
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    color: white;
+  }
+  .btn-war:hover { filter: brightness(1.15); }
+  
+  .btn-peace {
+    background: linear-gradient(180deg, #22c55e, #15803d);
+    color: white;
+  }
+  
+  .btn-secondary {
+    background: #243044;
+    color: #e6edf3;
+    border: 1px solid #3b4d66;
+  }
+  .btn-secondary:hover { background: #2d3a4f; }
+  
+  #log {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 12px;
+    color: #94a3b8;
+    max-height: 180px;
+  }
+  #log div { padding: 3px 0; border-bottom: 1px solid #1a2332; }
+  
+  .selected-info {
+    background: #1a2332;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  
+  #start-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1a2a44 0%, #0a1018 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  #start-screen h1 {
+    font-size: 42px;
+    color: #f0c14b;
+    text-shadow: 0 0 30px rgba(240,193,75,0.4);
+    margin-bottom: 8px;
+  }
+  
+  #start-screen p {
+    color: #8b9bb4;
+    margin-bottom: 30px;
+    font-size: 16px;
+  }
+  
+  .civ-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .civ-card {
+    background: #1a2332;
+    border: 2px solid #2d3a4f;
+    border-radius: 10px;
+    padding: 16px;
+    width: 160px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .civ-card:hover, .civ-card.selected {
+    border-color: #f0c14b;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(240,193,75,0.2);
+  }
+  
+  .civ-card .flag {
+    width: 48px;
+    height: 32px;
+    margin: 0 auto 10px;
+    border-radius: 3px;
+    border: 1px solid #fff3;
+  }
+  
+  .civ-card h3 { font-size: 15px; margin-bottom: 4px; }
+  .civ-card small { color: #8b9bb4; font-size: 12px; }
+  
+  #start-btn {
+    padding: 14px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(180deg, #f0c14b, #d4a017);
+    color: #1a1200;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  #start-btn:hover { filter: brightness(1.1); }
+  #start-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  #tooltip {
+    position: absolute;
+    background: rgba(15,20,30,0.95);
+    border: 1px solid #3b4d66;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    pointer-events: none;
+    display: none;
+    z-index: 50;
+    max-width: 220px;
+  }
+  
+  .army-badge {
+    position: absolute;
+    background: #1e293b;
+    border: 2px solid #f0c14b;
+    color: #f0c14b;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  
+  #end-turn-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(180deg, #22c55e, #15803d);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 15px rgba(34,197,94,0.3);
+    z-index: 20;
+  }
+  #end-turn-btn:hover { filter: brightness(1.1); }
+  
+  #msg {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15,20,30,0.95);
+    border: 1px solid #f0c14b;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: none;
+    z-index: 30;
+  }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div id="intro">یک کشور را انتخاب کن</div>
-<div id="top" hidden><img id="fl" alt=""><span id="inc"></span><span id="sol"></span><span id="pop"></span><b id="ttl"></b><button id="pp">▶</button><button id="sp" class="g">×۱</button></div>
-<div id="side" hidden><button id="bb"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h6M8 21V4M8 4h13M8 4L4 9M18 4v7M16 11h4v4h-4z"/></svg></button><button id="ab">⚔️</button><button id="db">🤝</button></div>
-<div id="menu" hidden></div><div id="hint" hidden></div><div id="toast" hidden></div>
-<div id="rot">📱↻<br>گوشی را افقی بگیرید</div>
-<div id="panel"><h3 id="pn"></h3><p id="pc"></p><button id="go"></button></div>
-<div id="load"><div id="ls">…</div>
-<div><button id="retry" class="g" hidden>تلاش مجدد</button> <button id="pk" class="g" hidden>انتخاب فایل geojson</button></div>
-<input type="file" id="pick" accept=".geojson,.json" hidden></div>
+
+<div id="start-screen">
+  <h1>Age of History III</h1>
+  <p>نسخهٔ وب ساده‌شده — انتخاب تمدن خود را انجام دهید</p>
+  <div class="civ-grid" id="civ-select"></div>
+  <button id="start-btn" disabled>شروع بازی</button>
+</div>
+
+<div id="top-bar" style="display:none;">
+  <div class="resource"><span id="gold">0</span> <span class="label">طلا</span></div>
+  <div class="resource"><span id="manpower">0</span> <span class="label">نیروی انسانی</span></div>
+  <div class="resource"><span id="army-total">0</span> <span class="label">ارتش</span></div>
+  <div class="resource"><span id="provinces-count">0</span> <span class="label">استان</span></div>
+  <div id="year-display">سال ۱۴۴۴</div>
+</div>
+
+<div id="main" style="display:none;">
+  <div id="map-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="tooltip"></div>
+    <button id="end-turn-btn">پایان نوبت ▶</button>
+    <div id="msg"></div>
+  </div>
+  
+  <div id="side-panel">
+    <div class="panel-section">
+      <div class="panel-title">تمدن شما</div>
+      <div class="country-header">
+        <div class="country-color" id="player-color"></div>
+        <div class="country-name" id="player-name">—</div>
+      </div>
+      <div class="stat-row">درآمد سالانه: <span class="val" id="income">0</span></div>
+      <div class="stat-row">هزینه ارتش: <span class="val" id="army-cost">0</span></div>
+    </div>
+    
+    <div class="panel-section">
+      <div class="panel-title">استان انتخاب‌شده</div>
+      <div id="province-info">
+        <div style="color:#8b9bb4;font-size:13px;">روی یک استان کلیک کنید</div>
+      </div>
+    </div>
+    
+    <div class="panel-section">
+      <div class="panel-title">اقدامات</div>
+      <button class="action-btn btn-primary" id="recruit-btn" disabled>استخدام ارتش (۵۰۰ طلا / ۱۰۰ نیرو)</button>
+      <button class="action-btn btn-war" id="attack-btn" disabled>اعلام جنگ / حمله</button>
+      <button class="action-btn btn-secondary" id="build-btn" disabled>ساخت کارگاه (+درآمد)</button>
+    </div>
+    
+    <div class="panel-section" style="flex:1;">
+      <div class="panel-title">رویدادها</div>
+      <div id="log"></div>
+    </div>
+  </div>
+</div>
+
 <script>
-// منبع نقشه: اول فایل محلی admin1.geojson کنار index.html (برای آفلاین)، بعد اینترنت
-const URLS=['./admin1.geojson',
-'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson',
-'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_10m_admin_1_states_provinces.geojson'];
-const EPS=[0,0.0003,0.0012,0.0045],SMAX=3e5;
-const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
-let W,H,dpr,F=[],view={s:1,x:0,y:0},dirty=1,sel=null,game=null,smin=1;
-const MON=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
-let dn;try{dn=new Intl.DisplayNames(['fa'],{type:'region'})}catch(e){}
-const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
-const pj=(lo,la)=>{la=Math.max(-80,Math.min(83,la));const r=la*Math.PI/180;return[(lo+180)/360,(1-Math.log(Math.tan(Math.PI/4+r/2))/Math.PI)/2]};
-function cname(f){try{if(dn&&/^[A-Z]{2}$/.test(f.iso))return dn.of(f.iso)}catch(e){}return f.admin}
+// ==================== DATA ====================
+const CIVS = [
+  { id: 'persia', name: 'پارس', color: '#c45c26', capital: 0 },
+  { id: 'ottoman', name: 'عثمانی', color: '#e11d48', capital: 5 },
+  { id: 'byzantine', name: 'بیزانس', color: '#7c3aed', capital: 8 },
+  { id: 'mamluk', name: 'ممالیك', color: '#0d9488', capital: 12 },
+  { id: 'golden', name: 'اردوی زرین', color: '#ca8a04', capital: 15 },
+  { id: 'timurid', name: 'تیموریان', color: '#166534', capital: 3 }
+];
 
-function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;smin=Math.max(W,(H-100)/0.83);if(view.s<smin)view.s=smin;clamp();dirty=1}
-function clamp(){const v=view;v.s=Math.min(SMAX,Math.max(smin,v.s));
- v.x=v.s<=W?(W-v.s)/2:Math.min(0,Math.max(W-v.s,v.x));
- const t=-0.05*v.s,b=H-0.89*v.s;v.y=b>t?(t+b)/2:Math.min(t,Math.max(b,v.y))}
-function zoomAt(px,py,k){const ns=Math.min(SMAX,Math.max(smin,view.s*k)),r=ns/view.s;view.x=px-(px-view.x)*r;view.y=py-(py-view.y)*r;view.s=ns;clamp();dirty=1}
+// Simplified map: 20 provinces with polygon points (normalized 0-1000 x 0-700)
+const PROVINCES = [
+  { id:0, name:'اصفهان', neighbors:[1,2,3], poly:[[420,280],[480,260],[520,300],[500,360],[440,370],[400,320]] },
+  { id:1, name:'شیراز', neighbors:[0,2,4], poly:[[440,370],[500,360],[540,400],[520,460],[460,470],[420,420]] },
+  { id:2, name:'یزد', neighbors:[0,1,3,4], poly:[[520,300],[580,280],[620,330],[600,390],[540,400],[500,360]] },
+  { id:3, name:'خراسان', neighbors:[0,2,6,15], poly:[[520,200],[600,180],[660,220],[640,280],[580,280],[520,300],[480,260]] },
+  { id:4, name:'کرمان', neighbors:[1,2,7], poly:[[540,400],[600,390],[650,430],[630,500],[560,510],[520,460]] },
+  { id:5, name:'آناتولی', neighbors:[8,9,10], poly:[[180,200],[260,180],[300,230],[280,290],[220,300],[160,250]] },
+  { id:6, name:'آذربایجان', neighbors:[0,3,9,15], poly:[[380,180],[460,160],[520,200],[480,260],[420,280],[360,240]] },
+  { id:7, name:'بلوچستان', neighbors:[4,11], poly:[[560,510],[630,500],[680,540],[660,600],[580,610],[540,560]] },
+  { id:8, name:'قسطنطنیه', neighbors:[5,9,13], poly:[[100,180],[180,160],[220,200],[200,260],[140,270],[80,220]] },
+  { id:9, name:'ارمنستان', neighbors:[5,6,8,10], poly:[[220,200],[300,180],[360,220],[340,280],[280,290],[220,250]] },
+  { id:10, name:'سوریه', neighbors:[5,9,12,13], poly:[[160,300],[240,280],[280,330],[260,390],[180,400],[140,350]] },
+  { id:11, name:'عمان', neighbors:[7,14], poly:[[580,610],[660,600],[720,640],[700,700],[600,700],[560,650]] },
+  { id:12, name:'مصر', neighbors:[10,13,14], poly:[[80,380],[160,360],[200,420],[180,500],[100,510],[60,450]] },
+  { id:13, name:'آناتولی غربی', neighbors:[8,10,12], poly:[[60,250],[140,230],[180,280],[160,340],[100,350],[40,300]] },
+  { id:14, name:'حجاز', neighbors:[11,12], poly:[[200,500],[280,480],[320,540],[300,620],[220,630],[160,570]] },
+  { id:15, name:'ماوراءالنهر', neighbors:[3,6,16], poly:[[600,120],[700,100],[760,150],[740,210],[660,220],[600,180]] },
+  { id:16, name:'سمرقند', neighbors:[15,17], poly:[[700,100],[800,80],[860,130],[840,190],[760,200],[700,150]] },
+  { id:17, name:'فرغانه', neighbors:[16,18], poly:[[800,80],[900,60],[960,110],[940,170],[860,180],[800,130]] },
+  { id:18, name:'کاشغر', neighbors:[17], poly:[[900,60],[1000,40],[1000,120],[960,150],[900,140]] },
+  { id:19, name:'بغداد', neighbors:[0,6,10], poly:[[300,300],[380,280],[420,330],[400,390],[320,400],[280,350]] }
+];
 
-function ingest(gj){
- F=[];
- for(const ft of gj.features){const gm=ft.geometry;if(!gm)continue;
-  const polys=gm.type==='Polygon'?[gm.coordinates]:gm.coordinates,r=[];let b=[9,9,-9,-9];
-  for(const poly of polys)for(const ring of poly){
-   const a=new Float32Array(ring.length*2);
-   for(let i=0;i<ring.length;i++){const p=pj(ring[i][0],ring[i][1]);a[2*i]=p[0];a[2*i+1]=p[1];
-    if(p[0]<b[0])b[0]=p[0];if(p[1]<b[1])b[1]=p[1];if(p[0]>b[2])b[2]=p[0];if(p[1]>b[3])b[3]=p[1]}
-   r.push(a)}
-  const pr=ft.properties||{},cc=pr.adm0_a3||pr.admin||'?',id=String(pr.adm1_code||pr.name||F.length),h=hs(cc)%360;
-  F.push({r,b,p:[],cc,id,n:pr.name_fa||pr.name||'؟',admin:pr.admin||cc,iso:pr.iso_a2||'',
-   c:`hsl(${h},42%,${44+hs(id)%10}%)`,cp:`hsl(${h},55%,${58+hs(id)%8}%)`,pop:20000+hs(id+'p')%90000,bd:{},u:{}})}
- F.sort((a,b)=>a.cc<b.cc?-1:a.cc>b.cc?1:0)
+// Initial ownership
+const OWNERSHIP = {
+  0:'persia',1:'persia',2:'persia',3:'timurid',4:'persia',
+  5:'ottoman',6:'persia',7:'persia',8:'byzantine',9:'ottoman',
+  10:'mamluk',11:'persia',12:'mamluk',13:'byzantine',14:'mamluk',
+  15:'golden',16:'timurid',17:'timurid',18:'timurid',19:'mamluk'
+};
+
+// ==================== STATE ====================
+let playerCiv = null;
+let year = 1444;
+let selectedProvince = null;
+let countries = {};
+let armies = {}; // provinceId -> army size
+let buildings = {}; // provinceId -> level
+let atWar = new Set(); // "civ1-civ2"
+let gameStarted = false;
+
+// ==================== INIT ====================
+function initCountries() {
+  CIVS.forEach(c => {
+    countries[c.id] = {
+      ...c,
+      gold: 800 + Math.floor(Math.random()*400),
+      manpower: 2000 + Math.floor(Math.random()*1500),
+      army: 0
+    };
+  });
+  
+  // Initial armies
+  PROVINCES.forEach(p => {
+    armies[p.id] = 800 + Math.floor(Math.random()*1200);
+    buildings[p.id] = 0;
+  });
+  
+  // Boost player a bit
+  if (playerCiv) {
+    countries[playerCiv].gold += 500;
+    countries[playerCiv].manpower += 800;
+  }
 }
-function build(f,k){const e2=EPS[k]*EPS[k],P=new Path2D();
- for(const a of f.r){const n=a.length;let px=a[0],py=a[1];const q=[px,py];
-  for(let i=2;i<n-2;i+=2){const dx=a[i]-px,dy=a[i+1]-py;if(dx*dx+dy*dy>=e2){q.push(a[i],a[i+1]);px=a[i];py=a[i+1]}}
-  q.push(a[n-2],a[n-1]);if(q.length<6)continue;
-  P.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)P.lineTo(q[i],q[i+1]);P.closePath()}
- return f.p[k]=P}
 
-function draw(){dirty=0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#16385a';g.fillRect(0,0,W,H);
- const{s,x,y}=view;let k=0;for(let i=1;i<4;i++)if(EPS[i]*s<=1.2)k=i;
- g.setTransform(dpr*s,0,0,dpr*s,dpr*x,dpr*y);g.lineJoin='round';
- const x0=-x/s,y0=-y/s,x1=(W-x)/s,y1=(H-y)/s,vis=[];
- for(const f of F){const b=f.b;if(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1)continue;f.p[k]||build(f,k);vis.push(f)}
- g.strokeStyle='#08121c';g.lineWidth=3.4/s;
- for(let i=0,j;i<vis.length;i=j){j=i;while(j<vis.length&&vis[j].cc===vis[i].cc)j++;
-  for(let q=i;q<j;q++)g.stroke(vis[q].p[k]);
-  for(let q=i;q<j;q++){const f=vis[q];g.fillStyle=game&&f.cc===game.cc?f.cp:f.c;g.fill(f.p[k],'evenodd')}}
- g.lineWidth=(k>1?0.4:0.7)/s;g.strokeStyle='rgba(10,25,40,.45)';
- for(const f of vis)g.stroke(f.p[k]);
- if(game){g.strokeStyle='#ffd54f';g.lineWidth=1.4/s;for(const f of vis)if(f.cc===game.cc)g.stroke(f.p[k])}
- if(sel){const P=sel.p[k]||build(sel,k);g.fillStyle='rgba(255,255,255,.3)';g.fill(P,'evenodd');g.strokeStyle='#fff';g.lineWidth=2.5/s;g.stroke(P)}
- if(game){g.setTransform(dpr,0,0,dpr,0,0);g.font='bold 12px system-ui';g.textAlign='center';g.textBaseline='middle';
-  for(const f of vis){const t=tot(f);if(f.cc!==game.cc||!t||(f.b[2]-f.b[0])*s<26)continue;
-   const sx=(f.b[0]+f.b[2])/2*s+x,sy=(f.b[1]+f.b[3])/2*s+y;g.fillStyle='#b71c1c';g.beginPath();g.arc(sx,sy,10,0,7);g.fill();g.fillStyle='#fff';g.fillText(t,sx,sy)}}}
+function setupStartScreen() {
+  const grid = document.getElementById('civ-select');
+  CIVS.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'civ-card';
+    card.innerHTML = `
+      <div class="flag" style="background:${c.color}"></div>
+      <h3>${c.name}</h3>
+      <small>${PROVINCES.filter(p=>OWNERSHIP[p.id]===c.id).length} استان</small>
+    `;
+    card.onclick = () => {
+      document.querySelectorAll('.civ-card').forEach(x=>x.classList.remove('selected'));
+      card.classList.add('selected');
+      playerCiv = c.id;
+      document.getElementById('start-btn').disabled = false;
+    };
+    grid.appendChild(card);
+  });
+  
+  document.getElementById('start-btn').onclick = startGame;
+}
 
-function hit(px,py){const wx=(px-view.x)/view.s,wy=(py-view.y)/view.s;
- for(const f of F){const b=f.b;if(wx<b[0]||wx>b[2]||wy<b[1]||wy>b[3])continue;let ins=false;
-  for(const a of f.r)for(let i=0,j=a.length-2;i<a.length;j=i,i+=2){const xi=a[i],yi=a[i+1],xj=a[j],yj=a[j+1];
-   if((yi>wy)!==(yj>wy)&&wx<(xj-xi)*(wy-yi)/(yj-yi)+xi)ins=!ins}
-  if(ins)return f}return null}
+function startGame() {
+  initCountries();
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('top-bar').style.display = 'flex';
+  document.getElementById('main').style.display = 'flex';
+  gameStarted = true;
+  
+  document.getElementById('player-name').textContent = countries[playerCiv].name;
+  document.getElementById('player-color').style.background = countries[playerCiv].color;
+  
+  updateUI();
+  resizeCanvas();
+  drawMap();
+  log(`بازی شروع شد! شما ${countries[playerCiv].name} هستید. سال ${year}`);
+}
 
-// لمس و ماوس
-const ptr=new Map();let tap=null,pd=1;
-const dist=()=>{const[a,b]=[...ptr.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
- if(ptr.size===1)tap={x:e.clientX,y:e.clientY,t:Date.now(),ok:1};else{tap=null;pd=dist()}});
-cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
- if(ptr.size===1){view.x+=n[0]-o[0];view.y+=n[1]-o[1];if(tap&&Math.hypot(n[0]-tap.x,n[1]-tap.y)>8)tap.ok=0;ptr.set(e.pointerId,n);clamp();dirty=1}
- else if(ptr.size===2){ptr.set(e.pointerId,n);const[a,b]=[...ptr.values()],d=dist();zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pd);pd=d}});
-const up=e=>{if(tap&&tap.ok&&Date.now()-tap.t<500&&e.type==='pointerup'){onTap(hit(tap.x,tap.y))}
- ptr.delete(e.pointerId);tap=null;pd=ptr.size===2?dist():1};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*0.0015))},{passive:false});
+// ==================== CANVAS ====================
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+let scaleX = 1, scaleY = 1;
 
-// بازی
-const fa=n=>Math.round(n).toLocaleString('fa');
-const B={hosp:{c:'cul',n:'بیمارستان',i:'🏥',$:1500,pg:1},school:{c:'cul',n:'مدرسه',i:'🏫',$:1200,inc:8},museum:{c:'cul',n:'موزه',i:'🏛️',$:2000,inc:12},
- wall:{c:'mil',n:'دیوار',i:'🧱',$:800},base:{c:'mil',n:'پایگاه',i:'🏰',$:3000,sol:20},bar:{c:'mil',n:'سربازخانه',i:'🏕️',$:2000,sol:40},aa:{c:'mil',n:'پدافند هوایی',i:'📡',$:2500},
- farm:{c:'eco',n:'مزرعه',i:'🌾',$:1000,inc:15},fac:{c:'eco',n:'کارخانه',i:'🏭',$:3500,inc:45},bank:{c:'eco',n:'بانک',i:'🏦',$:5000,inc:80},rail:{c:'eco',n:'راه‌آهن',i:'🚆',$:4000,inc:30}};
-const CAT={cul:'فرهنگی/عمومی',mil:'نظامی',eco:'اقتصادی'};
-const U={inf:{n:'پیاده',i:'🪖',$:300,m:1000},tank:{n:'تانک',i:'🛡️',$:1200,m:150},bomb:{n:'بمب‌افکن',i:'✈️',$:3000,m:60},jet:{n:'جنگنده',i:'🛩️',$:2500,m:40},art:{n:'توپخانه',i:'💣',$:900,m:250}};
-let mode=null,cat='cul';
-const tot=f=>{let n=0;for(const k in f.u)n+=f.u[k];return n};
-function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,1800)}
-function stats(){let inc=0,pop=0,sol=0;for(const f of game.own){pop+=f.pop;inc+=f.pop*.002;for(const k in f.bd)inc+=(B[k].inc||0)*f.bd[k];for(const k in f.u)sol+=U[k].m*f.u[k]}return{inc,pop,sol:sol+game.res}}
-function hud(){const s=stats();$('inc').textContent='💰 '+fa(game.money)+' (+'+fa(s.inc)+')';$('sol').textContent='🪖 '+fa(s.sol);$('pop').textContent='👥 '+fa(s.pop);
- $('ttl').textContent=new Date(Date.UTC(2026,0,1+game.day)).toLocaleDateString('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});dirty=1}
-function tick(){game.day++;game.money+=stats().inc;
- for(const f of game.own){f.pop*=1+0.00005+(f.bd.hosp||0)*0.0001;for(const k in f.bd)game.res+=(B[k].sol||0)*f.bd[k]/10}hud()}
-function showPanel(f){const p=$('panel');if(!f){p.classList.remove('on');return}
- const mine=game&&f.cc===game.cc;$('pn').textContent=f.n;
- $('pc').textContent=cname(f)+(mine?' — جمعیت '+fa(f.pop)+' — '+(Object.entries(f.bd).map(([k,n])=>B[k].i+n).join(' ')||'بدون ساختمان'):'');
- const b=$('go');if(!game){b.hidden=false;b.textContent='انتخاب «'+cname(f)+'» و شروع بازی';b.onclick=()=>start(f)}else b.hidden=true;
- p.classList.add('on')}
-function onTap(f){if(f&&mode&&game&&f.cc===game.cc){place(f);return}sel=f;showPanel(f);dirty=1}
-function place(f){const o=mode.t==='b'?B[mode.k]:U[mode.k];if(game.money<o.$)return toast('پول کافی نیست');
- if(mode.t==='b'){if(Object.values(f.bd).reduce((a,b)=>a+b,0)>=8)return toast('ظرفیت این استان پر است');f.bd[mode.k]=(f.bd[mode.k]||0)+1}
- else f.u[mode.k]=(f.u[mode.k]||0)+1;
- game.money-=o.$;hud();if(sel===f)showPanel(f)}
-function setMode(m){mode=m;const h=$('hint');h.hidden=!m;
- if(m){const o=m.t==='b'?B[m.k]:U[m.k];h.innerHTML=o.i+' '+o.n+' — روی یکی از استان‌های خودت بزن <button class="g" id="xm">✕</button>';$('xm').onclick=()=>setMode(null)}
- if(!$('menu').hidden)renderMenu()}
-function closeMenu(){$('menu').hidden=true;setMode(null)}
-function openMenu(t){const m=$('menu');if(!m.hidden&&m.dataset.t===t)return closeMenu();setMode(null);m.dataset.t=t;m.hidden=false;renderMenu()}
-const item=(k,o)=>`<button class="it ${mode&&mode.k===k?'on':''}" data-k="${k}"><span>${o.i} ${o.n}</span><small>${fa(o.$)}</small></button>`;
-function renderMenu(){const m=$('menu'),t=m.dataset.t;let h='';
- if(t==='b'){h+='<div class="tabs">'+Object.keys(CAT).map(c=>`<button class="${c===cat?'':'g'}" data-c="${c}">${CAT[c]}</button>`).join('')+'</div>';for(const k in B)if(B[k].c===cat)h+=item(k,B[k])}
- else for(const k in U)h+=item(k,U[k]);
- m.innerHTML='<div class="mh"><b>'+(t==='b'?'ساخت‌وساز':'ارتش')+'</b><button class="g" id="mx">✕</button></div>'+h;
- $('mx').onclick=closeMenu;
- m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderMenu()});
- m.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setMode({t:t==='b'?'b':'u',k:b.dataset.k}))}
-function start(f){game={cc:f.cc,day:0,money:20000,res:0,playing:false,speed:1,acc:0,own:F.filter(q=>q.cc===f.cc)};
- $('intro').hidden=true;$('top').hidden=$('side').hidden=false;sel=null;$('panel').classList.remove('on');
- const im=$('fl');im.style.visibility='hidden';im.onload=()=>im.style.visibility='visible';im.src='https://flagcdn.com/w80/'+(f.iso||'xx').toLowerCase()+'.png';
- let b=[9,9,-9,-9];for(const q of game.own)b=[Math.min(b[0],q.b[0]),Math.min(b[1],q.b[1]),Math.max(b[2],q.b[2]),Math.max(b[3],q.b[3])];
- const w=b[2]-b[0],h=b[3]-b[1];view.s=Math.min(SMAX,W*0.6/w,H*0.5/h);view.x=W/2-(b[0]+w/2)*view.s;view.y=H*0.55-(b[1]+h/2)*view.s;clamp();hud();
- try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
-$('pp').onclick=()=>{game.playing=!game.playing;$('pp').textContent=game.playing?'⏸':'▶'};
-$('sp').onclick=()=>{const L=[1,2,4];game.speed=L[(L.indexOf(game.speed)+1)%3];$('sp').textContent='×'+game.speed.toLocaleString('fa')};
-$('bb').onclick=()=>openMenu('b');$('ab').onclick=()=>openMenu('a');$('db').onclick=()=>toast('دیپلماسی در آپدیت بعد اضافه می‌شود');
+function resizeCanvas() {
+  const cont = document.getElementById('map-container');
+  canvas.width = cont.clientWidth;
+  canvas.height = cont.clientHeight;
+  scaleX = canvas.width / 1000;
+  scaleY = canvas.height / 700;
+  if (gameStarted) drawMap();
+}
 
-// بارگذاری نقشه
-function ready(){$('load').remove();view.s=smin;view.y=H/2-0.47*smin;clamp();dirty=1}
-async function load(){const st=$('ls');$('retry').hidden=$('pk').hidden=true;
- for(const u of URLS){try{st.textContent='در حال دریافت نقشه…';
-  const r=await fetch(u);if(!r.ok)throw 0;const rd=r.body.getReader(),ch=[];let n=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;st.textContent='دریافت نقشه… '+(n/1048576).toFixed(1)+' MB'}
-  st.textContent='در حال پردازش مرزها…';await new Promise(r=>setTimeout(r,30));
-  ingest(JSON.parse(await new Blob(ch).text()));return ready()}catch(e){}}
- st.textContent='دریافت نقشه ناموفق بود.';$('retry').hidden=$('pk').hidden=false}
-$('retry').onclick=load;$('pk').onclick=()=>$('pick').click();
-$('pick').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('ls').textContent='در حال پردازش…';
- try{ingest(JSON.parse(await f.text()));ready()}catch(x){$('ls').textContent='فایل معتبر نیست.'}};
-addEventListener('resize',resize);resize();load();
-let lt=performance.now();(function loop(t){const dt=Math.min((t-lt)/1000,.5);lt=t;
- if(game&&game.playing){game.acc+=dt*game.speed;while(game.acc>=1){game.acc-=1;tick()}}
- if(dirty&&F.length)draw();requestAnimationFrame(loop)})(performance.now());
+window.addEventListener('resize', resizeCanvas);
+
+function toScreen(x, y) {
+  return [x * scaleX, y * scaleY];
+}
+
+function pointInPoly(px, py, poly) {
+  let inside = false;
+  for (let i=0, j=poly.length-1; i<poly.length; j=i++) {
+    const [xi,yi] = poly[i], [xj,yj] = poly[j];
+    if (((yi>py)!==(yj>py)) && (px < (xj-xi)*(py-yi)/(yj-yi)+xi)) inside = !inside;
+  }
+  return inside;
+}
+
+function drawMap() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  
+  // Background
+  ctx.fillStyle = '#0a1628';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  
+  // Draw provinces
+  PROVINCES.forEach(p => {
+    const owner = OWNERSHIP[p.id];
+    const col = countries[owner]?.color || '#333';
+    
+    ctx.beginPath();
+    p.poly.forEach((pt,i) => {
+      const [sx,sy] = toScreen(pt[0], pt[1]);
+      if (i===0) ctx.moveTo(sx,sy); else ctx.lineTo(sx,sy);
+    });
+    ctx.closePath();
+    
+    // Fill
+    ctx.fillStyle = col + (selectedProvince === p.id ? 'cc' : '99');
+    ctx.fill();
+    
+    // Border
+    ctx.strokeStyle = selectedProvince === p.id ? '#f0c14b' : '#0a1628';
+    ctx.lineWidth = selectedProvince === p.id ? 3 : 1.5;
+    ctx.stroke();
+    
+    // Name
+    const cx = p.poly.reduce((s,pt)=>s+pt[0],0)/p.poly.length;
+    const cy = p.poly.reduce((s,pt)=>s+pt[1],0)/p.poly.length;
+    const [sx,sy] = toScreen(cx, cy);
+    
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.max(11, 12*scaleX)}px Vazirmatn`;
+    ctx.textAlign = 'center';
+    ctx.fillText(p.name, sx, sy - 8);
+    
+    // Army
+    const army = armies[p.id] || 0;
+    if (army > 0) {
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(sx-22, sy+2, 44, 18, 9);
+      ctx.fill();
+      ctx.strokeStyle = '#f0c14b';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#f0c14b';
+      ctx.font = `bold ${Math.max(10,11*scaleX)}px Vazirmatn`;
+      ctx.fillText(Math.floor(army/100)/10 + 'k', sx, sy + 14);
+    }
+  });
+}
+
+// ==================== INTERACTION ====================
+canvas.addEventListener('click', e => {
+  if (!gameStarted) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) / scaleX;
+  const my = (e.clientY - rect.top) / scaleY;
+  
+  let found = null;
+  for (const p of PROVINCES) {
+    if (pointInPoly(mx, my, p.poly)) {
+      found = p.id;
+      break;
+    }
+  }
+  
+  if (found !== null) {
+    selectedProvince = found;
+    updateProvincePanel();
+    drawMap();
+  }
+});
+
+canvas.addEventListener('mousemove', e => {
+  if (!gameStarted) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) / scaleX;
+  const my = (e.clientY - rect.top) / scaleY;
+  
+  const tip = document.getElementById('tooltip');
+  let found = null;
+  for (const p of PROVINCES) {
+    if (pointInPoly(mx, my, p.poly)) {
+      found = p;
+      break;
+    }
+  }
+  
+  if (found) {
+    const owner = countries[OWNERSHIP[found.id]];
+    tip.style.display = 'block';
+    tip.style.left = (e.clientX - rect.left + 15) + 'px';
+    tip.style.top = (e.clientY - rect.top + 15) + 'px';
+    tip.innerHTML = `<b>${found.name}</b><br>${owner.name}<br>ارتش: ${armies[found.id]||0}<br>ساختمان: سطح ${buildings[found.id]||0}`;
+  } else {
+    tip.style.display = 'none';
+  }
+});
+
+// ==================== ACTIONS ====================
+document.getElementById('recruit-btn').onclick = () => {
+  if (selectedProvince === null) return;
+  const owner = OWNERSHIP[selectedProvince];
+  if (owner !== playerCiv) return showMsg('فقط در استان‌های خودتان می‌توانید استخدام کنید');
+  
+  const c = countries[playerCiv];
+  if (c.gold < 500 || c.manpower < 100) return showMsg('طلا یا نیروی انسانی کافی نیست');
+  
+  c.gold -= 500;
+  c.manpower -= 100;
+  armies[selectedProvince] = (armies[selectedProvince]||0) + 1000;
+  log(`۱۰۰۰ سرباز در ${PROVINCES[selectedProvince].name} استخدام شد`);
+  updateUI();
+  drawMap();
+};
+
+document.getElementById('attack-btn').onclick = () => {
+  if (selectedProvince === null) return;
+  const targetOwner = OWNERSHIP[selectedProvince];
+  if (targetOwner === playerCiv) return showMsg('این استان متعلق به شماست');
+  
+  // Find adjacent owned province with army
+  const neighbors = PROVINCES[selectedProvince].neighbors;
+  let attackFrom = null;
+  let bestArmy = 0;
+  for (const n of neighbors) {
+    if (OWNERSHIP[n] === playerCiv && (armies[n]||0) > bestArmy) {
+      bestArmy = armies[n];
+      attackFrom = n;
+    }
+  }
+  
+  if (attackFrom === null || bestArmy < 500) return showMsg('استان هم‌مرز با ارتش کافی ندارید');
+  
+  // Battle
+  const attArmy = armies[attackFrom];
+  const defArmy = armies[selectedProvince] || 500;
+  
+  const attPower = attArmy * (0.9 + Math.random()*0.3);
+  const defPower = defArmy * (0.9 + Math.random()*0.3);
+  
+  let result;
+  if (attPower > defPower * 1.1) {
+    // Win
+    const losses = Math.floor(defArmy * 0.4 + Math.random()*200);
+    armies[attackFrom] = Math.max(0, attArmy - Math.floor(losses*0.6));
+    armies[selectedProvince] = Math.floor(attArmy * 0.3);
+    OWNERSHIP[selectedProvince] = playerCiv;
+    result = `پیروزی! ${PROVINCES[selectedProvince].name} فتح شد`;
+    log(result);
+  } else {
+    // Lose
+    const losses = Math.floor(attArmy * 0.5);
+    armies[attackFrom] = Math.max(0, attArmy - losses);
+    armies[selectedProvince] = Math.max(200, defArmy - Math.floor(losses*0.4));
+    result = `شکست در حمله به ${PROVINCES[selectedProvince].name}`;
+    log(result);
+  }
+  
+  showMsg(result);
+  updateUI();
+  updateProvincePanel();
+  drawMap();
+  checkVictory();
+};
+
+document.getElementById('build-btn').onclick = () => {
+  if (selectedProvince === null) return;
+  if (OWNERSHIP[selectedProvince] !== playerCiv) return showMsg('فقط در استان‌های خودتان');
+  
+  const c = countries[playerCiv];
+  const cost = 400 + (buildings[selectedProvince]||0)*200;
+  if (c.gold < cost) return showMsg(`طلای کافی نیست (نیاز: ${cost})`);
+  
+  c.gold -= cost;
+  buildings[selectedProvince] = (buildings[selectedProvince]||0) + 1;
+  log(`کارگاه سطح ${buildings[selectedProvince]} در ${PROVINCES[selectedProvince].name} ساخته شد`);
+  updateUI();
+  updateProvincePanel();
+};
+
+document.getElementById('end-turn-btn').onclick = endTurn;
+
+function endTurn() {
+  year++;
+  document.getElementById('year-display').textContent = `سال ${year}`;
+  
+  // Income & manpower
+  Object.keys(countries).forEach(cid => {
+    const c = countries[cid];
+    let income = 0;
+    let mpGain = 0;
+    PROVINCES.forEach(p => {
+      if (OWNERSHIP[p.id] === cid) {
+        income += 80 + (buildings[p.id]||0)*40;
+        mpGain += 40 + Math.floor((buildings[p.id]||0)*15);
+      }
+    });
+    // Army upkeep
+    let totalArmy = 0;
+    PROVINCES.forEach(p => { if (OWNERSHIP[p.id]===cid) totalArmy += armies[p.id]||0; });
+    const upkeep = Math.floor(totalArmy / 50);
+    c.gold += income - upkeep;
+    c.manpower = Math.min(8000, c.manpower + mpGain);
+    if (c.gold < 0) c.gold = 0;
+  });
+  
+  // Simple AI
+  aiTurn();
+  
+  log(`—— نوبت جدید: سال ${year} ——`);
+  updateUI();
+  drawMap();
+  checkVictory();
+}
+
+function aiTurn() {
+  const aiCivs = Object.keys(countries).filter(c => c !== playerCiv);
+  aiCivs.forEach(cid => {
+    const c = countries[cid];
+    // Recruit if possible
+    if (c.gold > 600 && c.manpower > 150) {
+      const myProvs = PROVINCES.filter(p => OWNERSHIP[p.id]===cid);
+      if (myProvs.length) {
+        const target = myProvs[Math.floor(Math.random()*myProvs.length)];
+        c.gold -= 500;
+        c.manpower -= 100;
+        armies[target.id] = (armies[target.id]||0) + 800;
+      }
+    }
+    
+    // Attack chance
+    if (Math.random() < 0.35) {
+      const myProvs = PROVINCES.filter(p => OWNERSHIP[p.id]===cid && (armies[p.id]||0)>600);
+      for (const mp of myProvs) {
+        const enemies = mp.neighbors.filter(n => OWNERSHIP[n] !== cid);
+        if (enemies.length) {
+          const target = enemies[Math.floor(Math.random()*enemies.length)];
+          const att = armies[mp.id];
+          const def = armies[target] || 400;
+          if (att > def * 0.9) {
+            armies[mp.id] = Math.max(0, att - Math.floor(def*0.5));
+            armies[target] = Math.floor(att*0.25);
+            OWNERSHIP[target] = cid;
+            if (cid === playerCiv || OWNERSHIP[target] === playerCiv || Math.random()<0.3) {
+              log(`${countries[cid].name} استان ${PROVINCES[target].name} را تصرف کرد`);
+            }
+            break;
+          }
+        }
+      }
+    }
+  });
+}
+
+function checkVictory() {
+  const playerProvs = PROVINCES.filter(p => OWNERSHIP[p.id]===playerCiv).length;
+  if (playerProvs >= 16) {
+    showMsg('🎉 پیروزی! شما بر منطقه تسلط یافتید!');
+    log('=== پیروزی کامل ===');
+  } else if (playerProvs === 0) {
+    showMsg('💀 شکست خوردید...');
+    log('=== بازی تمام شد ===');
+  }
+}
+
+// ==================== UI UPDATE ====================
+function updateUI() {
+  const c = countries[playerCiv];
+  if (!c) return;
+  
+  let totalArmy = 0, income = 0, upkeep = 0;
+  PROVINCES.forEach(p => {
+    if (OWNERSHIP[p.id] === playerCiv) {
+      totalArmy += armies[p.id]||0;
+      income += 80 + (buildings[p.id]||0)*40;
+    }
+  });
+  upkeep = Math.floor(totalArmy / 50);
+  
+  document.getElementById('gold').textContent = Math.floor(c.gold);
+  document.getElementById('manpower').textContent = Math.floor(c.manpower);
+  document.getElementById('army-total').textContent = totalArmy;
+  document.getElementById('provinces-count').textContent = PROVINCES.filter(p=>OWNERSHIP[p.id]===playerCiv).length;
+  document.getElementById('income').textContent = income;
+  document.getElementById('army-cost').textContent = upkeep;
+  
+  updateProvincePanel();
+}
+
+function updateProvincePanel() {
+  const info = document.getElementById('province-info');
+  const recruitBtn = document.getElementById('recruit-btn');
+  const attackBtn = document.getElementById('attack-btn');
+  const buildBtn = document.getElementById('build-btn');
+  
+  if (selectedProvince === null) {
+    info.innerHTML = '<div style="color:#8b9bb4;font-size:13px;">روی یک استان کلیک کنید</div>';
+    recruitBtn.disabled = attackBtn.disabled = buildBtn.disabled = true;
+    return;
+  }
+  
+  const p = PROVINCES[selectedProvince];
+  const owner = countries[OWNERSHIP[selectedProvince]];
+  const isMine = OWNERSHIP[selectedProvince] === playerCiv;
+  
+  info.innerHTML = `
+    <div class="selected-info">
+      <div style="font-size:16px;font-weight:700;margin-bottom:6px;">${p.name}</div>
+      <div class="stat-row">مالک: <span class="val" style="color:${owner.color}">${owner.name}</span></div>
+      <div class="stat-row">ارتش: <span class="val">${armies[selectedProvince]||0}</span></div>
+      <div class="stat-row">ساختمان: <span class="val">سطح ${buildings[selectedProvince]||0}</span></div>
+      <div class="stat-row">همسایه‌ها: <span class="val">${p.neighbors.map(n=>PROVINCES[n].name).join('، ')}</span></div>
+    </div>
+  `;
+  
+  recruitBtn.disabled = !isMine;
+  buildBtn.disabled = !isMine;
+  attackBtn.disabled = isMine;
+}
+
+function log(msg) {
+  const el = document.getElementById('log');
+  const d = document.createElement('div');
+  d.textContent = `[${year}] ${msg}`;
+  el.prepend(d);
+}
+
+function showMsg(txt) {
+  const m = document.getElementById('msg');
+  m.textContent = txt;
+  m.style.display = 'block';
+  setTimeout(() => m.style.display = 'none', 2500);
+}
+
+// Start
+setupStartScreen();
 </script>
 </body>
 </html>
