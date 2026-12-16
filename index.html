@@ -117,8 +117,26 @@ svg{width:100%;height:100%;fill:none;stroke:var(--gl);stroke-width:1.6;stroke-li
 #set{left:50%;top:50%;transform:translate(-50%,-50%);width:290px}
 .fl2{width:40px;height:27px;border:1px solid #6e5733;flex:none;overflow:hidden}.fl2 canvas{width:100%;height:100%;display:block}
 .inp{width:100%;background:#0c1524;border:1px solid #2a3a55;color:var(--tx);padding:9px;font:13px Tahoma,sans-serif;border-radius:3px}
-#abar{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:6;display:none;padding:6px 10px;gap:8px;align-items:center;direction:rtl;background:linear-gradient(#142238,#0b1422);border:2px solid var(--g);box-shadow:0 0 0 1px #000}
-#abar .sm{height:28px;padding:2px 12px;font-size:12px}
+#abar{left:calc(var(--sl) + 50px);bottom:6px;width:250px;z-index:6;padding:0 0 8px}
+#cen{left:50%;top:50%;transform:translate(-50%,-50%);width:300px;z-index:9}
+#pv .bd,#abar .bd,#cen .bd{padding:6px 10px;font-size:12px;line-height:1.8;color:var(--mut)}
+#abar .bd b,#cen .bd b{color:var(--tx);font-weight:normal}
+#wsh{position:fixed;left:calc(var(--sl) + 50px);bottom:6px;display:flex;gap:6px;z-index:5}
+.sh{width:60px;height:76px;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%);background:linear-gradient(160deg,#d2aa5a,#6e5733 45%,#3a2814);padding:3px;cursor:pointer}
+.si{width:100%;height:100%;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%);background:linear-gradient(#1c1409,#0d0905);padding:7px 5px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.sf{width:44px;height:30px;border:1px solid #8a6a33}.sf canvas{width:100%;height:100%;display:block}
+.sb{width:44px;height:6px;background:#241a10;border:1px solid #6e5733}.sb i{display:block;height:100%}
+.sp{font-size:11px}
+.hasw #pv,.hasw #abar{bottom:92px}
+#wp,#cf,#ofr{left:50%;top:50%;transform:translate(-50%,-50%);z-index:9}
+#wp{width:380px}#cf,#ofr{width:310px}
+#cf{z-index:10}
+#wp .bd,#cf .bd,#ofr .bd{padding:6px 10px;font-size:12px;line-height:1.8;color:var(--mut)}
+.wpr{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;direction:ltr}
+.wpf{text-align:center;font-size:12px;line-height:1.6;width:96px}
+.wpf .f1,.wpf .f2{width:84px;height:56px;border:2px solid var(--g);margin:0 auto 4px}.wpf canvas{width:100%;height:100%;display:block}
+.wpb{position:relative;height:14px;margin:6px 18px 4px;border:1px solid #6e5733;background:linear-gradient(90deg,#2f6b45,#5f8a55 30%,#a89b4f 50%,#9a5a46 70%,#7a3030);direction:ltr}
+.wpb i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #000}
 </style>
 </head>
 <body>
@@ -149,7 +167,7 @@ svg{width:100%;height:100%;fill:none;stroke:var(--gl);stroke-width:1.6;stroke-li
   <button class="mb" id="bArmy"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3" stroke="#d68a5a"/><path d="M7 21v-7l5-3 5 3v7M4 12l3 2M20 12l-3 2" stroke="#7aa0c8"/></svg></button>
  </div>
  <div id="land" class="pan pn"></div><div id="bld" class="pan pn"></div><div id="dip" class="pan pn"></div><div id="rsch" class="pan pn"></div>
- <div id="pv" class="pan"></div><div id="pct" class="pan pn"></div><div id="set" class="pan"></div><div id="abar"></div>
+ <div id="pv" class="pan"></div><div id="pct" class="pan pn"></div><div id="set" class="pan"></div><div id="wsh"></div><div id="wp" class="pan"></div><div id="cf" class="pan"></div><div id="ofr" class="pan"></div><div id="abar" class="pan"></div><div id="cen" class="pan"></div>
 </div>
 <div id="toast" class="pan"></div>
 <div id="rot" dir="rtl">گوشی را بچرخان<br>(حالت افقی)</div>
@@ -352,16 +370,25 @@ function draw(){
     const k=cntq[q.p]=(cntq[q.p]||0)+1,bw=24*dpr,bh=16*dpr,X=p.cx*sc+tx-bw/2+(k-1)*(bw+3*dpr),Y=p.cy*sc+ty-bh/2-fh*1.4;
     ctx.drawImage(artImg(q.id),X,Y,bw,bh);ctx.strokeStyle="#cdb27a";ctx.lineWidth=1.1*dpr;ctx.strokeRect(X,Y,bw,bh);
     ctx.fillStyle="rgba(0,0,0,.7)";ctx.fillRect(X,Y+bh-3*dpr,bw,3*dpr);ctx.fillStyle="#e8c34a";ctx.fillRect(X,Y+bh-3*dpr,bw*(1-q.left/q.tot),3*dpr)}
-  for(const a of armies){a.rect=null;const p=provs[a.prov];
-    if(!a.sea){if(a!==selArmy&&a.c!==me&&(p.x1-p.x0)*sc<34*dpr)continue;if(a!==selArmy&&a.c===me&&(p.x1-p.x0)*sc<14*dpr)continue}
-    else if(a!==selArmy&&a.c!==me&&sc<Wd/360*3)continue;
-    const x=a.x*sc+tx,y=a.y*sc+ty+(!a.sea&&a.prov===cs[a.c].cap?fh*1.9:0);if(x<0||x>Wd||y<0||y>Hd)continue;
-    const t=String(Math.max(1,Math.ceil(a.n))),h=20*dpr,fw=h*1.5,tw=h*(.45+t.length*.55),w=fw+tw,X=x-w/2,Y=y-h/2;
+  const h20=20*dpr,vis=a=>{const p=provs[a.prov];if(a===selArmy)return true;if(a.sea)return a.c===me||sc>=Wd/360*3;const sw=(p.x1-p.x0)*sc;return a.c===me?sw>=14*dpr:sw>=34*dpr};
+  const aw=a=>{const t=String(Math.max(1,Math.ceil(a.n)));return h20*1.5+h20*(.45+t.length*.55)};
+  const mark=(a,X,Y)=>{const t=String(Math.max(1,Math.ceil(a.n))),h=h20,fw=h*1.5,tw=h*(.45+t.length*.55),w=fw+tw;
     drawFlag(X,Y,h,a.c);ctx.fillStyle=a.sea?"#134350":a.c===me?"#1d5a34":me>=0&&atWar(me,a.c)?"#7a1f1f":"#1d3260";ctx.fillRect(X+fw,Y,tw,h);
     ctx.strokeStyle="#cdb27a";ctx.lineWidth=1.1*dpr;ctx.strokeRect(X+fw,Y,tw,h);
-    ctx.font="bold "+h*.66+"px Tahoma,sans-serif";ctx.fillStyle="#fff";ctx.fillText(t,X+fw+tw/2,y+h*.04);
-    if(a===selArmy){ctx.lineWidth=2*dpr;ctx.strokeStyle="#ffd25a";ctx.strokeRect(X-2,Y-2,w+4,h+4)}
-    a.rect=[X,Y,w,h]}
+    ctx.font="bold "+h*.66+"px Tahoma,sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff";ctx.fillText(t,X+fw+tw/2,Y+h/2+h*.04);
+    if(a===selArmy){ctx.lineWidth=2*dpr;ctx.strokeStyle="#ffd25a";ctx.strokeRect(X-2,Y-2,w+4,h+4)}a.rect=[X,Y,w,h]};
+  const grp=new Map(),fight=new Set();
+  for(const a of armies){a.rect=null;if(a.sea||a.dest>=0||a.n<=0)continue;let l=grp.get(a.prov);if(!l)grp.set(a.prov,l=[]);l.push(a)}
+  for(const [pr,l] of grp){if(l.length<2)continue;let A=null,B2=null;
+    for(const x of l){if(!A)A=x;else if(x.c!==A.c&&atWar(x.c,A.c)){B2=x;break}}
+    if(!(A&&B2))continue;fight.add(A);fight.add(B2);
+    if(!vis(A)&&!vis(B2))continue;
+    let L1=A,R1=B2;if(B2.c===me){L1=B2;R1=A}
+    const wl=aw(L1),wr=aw(R1),cx=provs[pr].cx*sc+tx,cy=provs[pr].cy*sc+ty-14*dpr;if(cx<0||cx>Wd||cy<0||cy>Hd)continue;
+    mark(L1,cx-(wl+wr)/2,cy-h20/2);mark(R1,cx-(wl+wr)/2+wl,cy-h20/2)}
+  for(const a of armies){if(fight.has(a)||!vis(a))continue;
+    const x=a.x*sc+tx,y=a.y*sc+ty+(!a.sea&&a.prov===cs[a.c].cap?fh*1.9:0);if(x<0||x>Wd||y<0||y>Hd)continue;
+    mark(a,x-aw(a)/2,y-h20/2)}
 }
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
 const f1=v=>(v>=0?"+":"")+v.toFixed(2);
@@ -371,7 +398,7 @@ function ui(){if(me>=0){$("gold").textContent=Math.floor(gold);$("inc").textCont
   $("np").textContent=owned(me);let w=0;wars.forEach((v,k)=>{const [x,y]=k.split("-").map(Number);if(x===me||y===me)w++});$("nw").textContent=w;
   $("paused").style.display=running?"none":"block"}
   const d=new Date(date0.getTime()+day*864e5);$("date").textContent="00:00, "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();
-  $("pp").innerHTML=running?"&#10074;&#10074;":"&#9654;";abarUpdate()}
+  $("pp").innerHTML=running?"&#10074;&#10074;":"&#9654;";abarUpdate();shieldsUpdate()}
 function daily(){day++;gold+=incomeOf(me);mp+=.3+owned(me)*.02+bSum(me,"mpr");dp+=1.9/30;rp+=rpM()/30;cpt+=cpM()/30;
   if(rp>=36.64){rp-=36.64;adv++;toast("امتیاز مزیت تازه گرفتی")}
   for(const k in unrest)if(unrest[k]>0)unrest[k]--;
@@ -387,7 +414,7 @@ function daily(){day++;gold+=incomeOf(me);mp+=.3+owned(me)*.02+bSum(me,"mpr");dp
     const def=armies.filter(x=>!x.sea&&x.prov===t&&x.dest<0&&x.c===owner[t]&&x.n>0),pwf=f.n*f.p*powB(f.c)*.1+.2;
     if(def.length){const tot=def.reduce((s,x)=>s+x.n,0);def.forEach(x=>{x.n-=pwf*.8*(x.n/tot)/defF(t)/x.p;scaleComp(x)});f.n-=tot*.02;scaleComp(f)}
     else{owner[t]=f.c;f.tgt=-1;if(f.c===me)toast("ناوگان استان را گرفت: "+provs[t].name)}}
-  armies=armies.filter(a=>a.n>.3);if(selArmy&&!armies.includes(selArmy))selArmy=null;dirty=1}
+  aiDay();armies=armies.filter(a=>a.n>.3);if(selArmy&&!armies.includes(selArmy))selArmy=null;dirty=1}
 function scaleComp(a){let s=0;for(const k in a.comp)s+=a.comp[k];if(s<=0)return;const f=Math.max(a.n,0)/s;for(const k in a.comp)a.comp[k]*=f}
 function arrive(a){const p=a.prov;
   if(owner[p]!==a.c&&atWar(owner[p],a.c)){
@@ -396,10 +423,10 @@ function arrive(a){const p=a.prov;
   if(a.path&&a.path.length)a.dest=a.path.shift()}
 function step(dd){let mv=false;
   for(const a of armies){
-    if(a.sea){if(!a.mv)continue;const dx=a.gx-a.x,dy=a.gy-a.y,d=Math.hypot(dx,dy),s=5*dd;
+    if(a.sea){if(!a.mv)continue;const dx=a.gx-a.x,dy=a.gy-a.y,d=Math.hypot(dx,dy),s=2.5*dd;
       if(d<=s){a.x=a.gx;a.y=a.gy;a.mv=false;if(a.tgt>=0)a.prov=a.tgt}else{a.x+=dx/d*s;a.y+=dy/d*s}mv=true;continue}
     if(a.dest<0)continue;
-    const t=provs[a.dest],dx=t.cx-a.x,dy=t.cy-a.y,d=Math.hypot(dx,dy),s=4*dd;
+    const t=provs[a.dest],dx=t.cx-a.x,dy=t.cy-a.y,d=Math.hypot(dx,dy),s=1.5*dd;
     if(d<=s){a.x=t.cx;a.y=t.cy;a.prov=a.dest;a.dest=-1;arrive(a)}else{a.x+=dx/d*s;a.y+=dy/d*s}mv=true}
   if(mv)dirty=1}
 function loop(t){const dt=Math.min(100,t-lastT);lastT=t;
@@ -409,7 +436,7 @@ function loop(t){const dt=Math.min(100,t-lastT);lastT=t;
 function pick(px,py){const wx=(px-tx)/sc,wy=(py-ty)/sc;ctx.setTransform(sc,0,0,sc,tx,ty);
   for(let i=provs.length-1;i>=0;i--){const p=provs[i];if(wx<p.x0||wx>p.x1||wy<p.y0||wy>p.y1)continue;if(ctx.isPointInPath(p.path,px,py))return i}return -1}
 const inR=(r,x,y)=>r&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
-const closeAll=()=>{["dip","land","bld","rsch","pct","set"].forEach(i=>{$(i).style.display="none";$(i).classList.remove("col")});buildSel=null};
+const closeAll=()=>{["dip","land","bld","rsch","pct","set","cen"].forEach(i=>{$(i).style.display="none";$(i).classList.remove("col")});buildSel=null};
 // ---- start screen ----
 const rank=[];cs.map(c=>c.i).sort((a,b)=>cs[b].pv.length-cs[a].pv.length).forEach((c,i)=>rank[c]=i+1);
 function showCP(c){const k=cs[c];$("cn").textContent=k.name;$("cfl").innerHTML="";$("cfl").appendChild(flagEl(c));
@@ -423,10 +450,10 @@ function chooseCountry(c){sel=cs[c].cap;showCP(c);dirty=1}
 cs.forEach(c=>flagC(c.i));
 // ---- map taps ----
 function setSel(i){sel=i;pvPanel();dirty=1}
-function pvPanel(){const e=$("pv");if(me<0||sel<0){e.style.display="none";return}
+function pvPanel(){const e=$("pv");if(me<0||sel<0||selArmy){e.style.display="none";return}
   const o=owner[sel],bs=B[sel]?[...B[sel]].map(id=>BI[id].n).join("، "):"—";
-  e.style.display="block";e.innerHTML="<div class='hd'>"+provs[sel].name+"<small>"+cs[o].name+"</small></div><div class='bd'>ساختمان‌ها: <b>"+bs+"</b></div>";
-  if(o===me){const b=document.createElement("button");b.className="cbn";b.textContent="ساخت";b.style.margin="0 10px";b.onclick=openBld;e.appendChild(b)}}
+  e.style.display="block";e.innerHTML="<div class='hd'>"+provs[sel].name+"<small>"+cs[o].name+"</small><i>X</i></div><div class='bd'>امتیاز جنگ: <b>"+ws(sel).toFixed(1)+"</b><br>ساختمان‌ها: <b>"+bs+"</b></div>";
+  e.querySelector("i").onclick=()=>setSel(-1);if(o===me){const b=document.createElement("button");b.className="cbn";b.textContent="ساخت";b.style.margin="0 10px";b.onclick=openBld;e.appendChild(b)}}
 function tap(x,y){
   const free=!buildSel&&!placing&&!selArmy;
   if(free)for(const f of flagRects)if(inR(f,x,y)){if(me<0)chooseCountry(f[4]);else openDip(f[4]);return}
@@ -471,6 +498,7 @@ function openDip(c){const e=shell("dip",cs[c].name,null,c);
   e.appendChild(div("inf","<div class='st2'>استان‌ها: "+owned(c)+"<br>سپاه: "+Math.round(A)+"k<br>وضعیت: "+st+(access.has(c+">"+me)?"<br>اجازه گذر داری":"")+"</div>"));
   if(c===me)return;
   e.appendChild(div("op","<span>نظر آن‌ها</span><span style='color:"+(o<0?"#e06a6a":"#7fd68f")+"'>"+o+"</span>"));
+  if(war){const gd=div("grid","");[["مذاکرات صلح"],["صلح سفید"],["تسلیم"]].forEach(([t])=>{const b=document.createElement("button");b.className="tl";b.innerHTML="<span>&#9670;</span>"+t;b.onclick=()=>t==="صلح سفید"?openWP(c):openCen(t,c);gd.appendChild(b)});e.appendChild(gd);return}
   const sec=(t,items)=>{e.appendChild(div("sect",t));const gd=div("grid","");
     for(const [t2,dis,fn] of items){const b=document.createElement("button");b.className="tl";b.disabled=!!dis;b.innerHTML="<span>&#9670;</span>"+t2;b.onclick=()=>{fn();dirty=1;openDip(c)};gd.appendChild(b)}e.appendChild(gd)};
   const buyList=k=>{const mine=new Set();for(let i=0;i<owner.length;i++)if(owner[i]===me)provs[i].nb.forEach(n=>mine.add(n));
@@ -482,7 +510,7 @@ function openDip(c){const e=shell("dip",cs[c].name,null,c);
    ["اتحاد دفاعی (۱۵)",defal.has(c)||o<30||dp<15,()=>{dp-=15;defal.add(c);toast("اتحاد دفاعی بسته شد")}],
    ["پیمان عدم تجاوز (۱۰)",pacts.has(c)||o<20||war||dp<10,()=>{dp-=10;pacts.add(c);toast("پیمان بسته شد")}],
    ["قرارداد تکنولوژی (۱۰)",techp.has(c)||o<20||dp<10,()=>{dp-=10;techp.add(c);toast("قرارداد تکنولوژی بسته شد")}]]);
-  sec("جنگ و الحاق",[[war?"درخواست صلح":"اعلام جنگ",!war&&(allies.has(c)||defal.has(c)||pacts.has(c)||sharePact(c)||vassals.has(c)),()=>{if(war){if(day-wars.get(wk(me,c))>=10){wars.delete(wk(me,c));toast("صلح پذیرفته شد")}else toast("هنوز آماده صلح نیستند")}else{wars.set(wk(me,c),day);ch(c,-30);toast("جنگ با "+cs[c].name+" آغاز شد")}}],
+  sec("جنگ و الحاق",[[war?"درخواست صلح":"اعلام جنگ",!war&&(allies.has(c)||defal.has(c)||pacts.has(c)||sharePact(c)||vassals.has(c)),()=>{if(war){if(day-wars.get(wk(me,c))>=10){endWar(wk(me,c));toast("صلح پذیرفته شد")}else toast("هنوز آماده صلح نیستند")}else{declareWar(me,c,null);ch(c,-30);toast("جنگ با "+cs[c].name+" آغاز شد")}}],
    ["پیشنهاد تبعه شدن",vassals.has(c)||war,()=>{if(o>=60||A<M*.4){vassals.add(c);toast(cs[c].name+" تحت‌الحمایه شد")}else{ch(c,-5);toast("نپذیرفتند")}}],
    ["پیشنهاد پیوستن به کشور من",war,()=>{if(o>=80||A<M*.25){for(let i=0;i<owner.length;i++)if(owner[i]===c)transferProv(i,me);armies.forEach(x=>{if(x.c===c)x.c=me});toast(cs[c].name+" به کشور تو پیوست")}else{ch(c,-5);toast("نپذیرفتند")}}],
    ["خرید استان انتخابی (۱۵۰)",gold<150||sel<0||owner[sel]!==c,()=>{if(o>=10){gold-=150;transferProv(sel,me);toast("استان خریداری شد")}else toast("نمی‌فروشند")}],
@@ -523,7 +551,7 @@ function openLand(){const e=shell("land","ارتش",null,me),tot=Math.round(myAr
 // ===== v7: access, vassals, pacts, paths, fleets, split/merge, margins =====
 const access=new Set(),vassals=new Set(),techp=new Set(),defal=new Set(),unrest={},pactsL=[];
 let buildSel=null,lTab="L";
-armies.forEach(a=>{a.comp={inf:a.n};a.path=[];a.sea=false;a.mv=false;a.tgt=-1});
+armies.forEach(a=>{a.comp={inf:a.n};a.path=[];a.sea=false;a.mv=false;a.tgt=-1;a.p=1});
 provs.forEach((p,i)=>{p.nb=D.N[i];p.coast=D.K[i]});
 const recalc=a=>{let n=0,pw=0;for(const k in a.comp){n+=a.comp[k];pw+=a.comp[k]*UNI[k][7]}a.n=n;a.p=n?pw/n:1};
 const econBonus=()=>pactsL.reduce((s,p)=>s+(p.type==="eco"&&p.members.has(me)?.5*(p.members.size-1):0),0);
@@ -551,11 +579,15 @@ function splitArmy(a){if(a.n<2){toast("برای تقسیم حداقل ۲ هزا�
 function mergeArmies(a){let k=0;for(const x of armies.slice()){if(x!==a&&x.c===a.c&&x.prov===a.prov&&!!x.sea===!!a.sea&&x.dest<0&&!x.mv){for(const u in x.comp)a.comp[u]=(a.comp[u]||0)+x.comp[u];armies.splice(armies.indexOf(x),1);k++}}
   recalc(a);toast(k?k+" ارتش ادغام شد":"ارتش دیگری در این استان نیست")}
 let abk="";
-function abarUpdate(){const e=$("abar"),a=selArmy;if(!a||me<0){if(abk!==""){e.style.display="none";abk=""}return}
-  const key=a.n.toFixed(1)+Object.keys(a.comp).join();if(key===abk)return;abk=key;e.style.display="flex";
-  e.innerHTML="<span style='font-size:12px;max-width:250px'>"+Object.entries(a.comp).filter(q=>q[1]>0).map(q=>UNM[q[0]]+" "+Math.round(q[1]*10)/10).join(" ، ")+"</span>";
-  const mk=(t,f)=>{const b=document.createElement("button");b.className="sm";b.textContent=t;b.onclick=()=>{f();abk="";dirty=1;abarUpdate()};e.appendChild(b)};
-  mk("تقسیم",()=>splitArmy(a));mk("ادغام",()=>mergeArmies(a));mk("لغو",()=>{selArmy=null})}
+function abarUpdate(){const e=$("abar"),a=selArmy;
+  if(!a||me<0){if(abk!==""){e.style.display="none";abk="";pvPanel()}return}
+  const key=a.n.toFixed(1)+Object.keys(a.comp).join()+a.prov;if(key===abk)return;abk=key;
+  $("pv").style.display="none";e.style.display="block";
+  e.innerHTML="<div class='hd'>"+(a.sea?"ناوگان":"ارتش")+"<small>"+(a.sea?"در دریا":provs[a.prov].name)+"</small><i>X</i></div>";
+  e.querySelector("i").onclick=()=>{selArmy=null;dirty=1;abarUpdate()};
+  e.appendChild(div("bd","<b>"+Math.round(a.n*10)/10+"k</b> نیرو — قدرت <b>"+a.p.toFixed(2)+"</b><br>"+Object.entries(a.comp).filter(q=>q[1]>0).map(q=>UNM[q[0]]+": <b>"+Math.round(q[1]*10)/10+"</b>").join(" ، ")+"<br>مقصد را روی نقشه بزن"));
+  const rw=div("srow","");const mk=(t,fn)=>{const b=document.createElement("div");b.className="cell c";b.textContent=t;b.onclick=()=>{fn();abk="";dirty=1;abarUpdate()};rw.appendChild(b)};
+  mk("تقسیم",()=>splitArmy(a));mk("ادغام",()=>mergeArmies(a));e.appendChild(rw)}
 // ---- pacts ----
 const PT={def:"پیمان دفاعی",all:"پیمان اتحادی",eco:"پیمان اقتصادی",sci:"پیمان علمی"};
 const PE={def:"جنگ بین اعضا ممنوع",all:"جنگ بین اعضا ممنوع",eco:"+0.5 طلا در روز برای هر عضو دیگر",sci:"+0.3 پژوهش ماهانه برای هر عضو دیگر"};
@@ -587,6 +619,102 @@ function openSet(){const e=$("set");closeAll();e.style.display="block";
   const row=(t,get,set)=>{const r=div("srow","<div class='cell'>"+t+": "+get()+" px</div><div class='cell c' style='flex:none;width:50px'>-</div><div class='cell c' style='flex:none;width:50px'>+</div>");
     r.children[1].onclick=()=>{set(Math.max(0,get()-8));applyM();openSet()};r.children[2].onclick=()=>{set(Math.min(160,get()+8));applyM();openSet()};e.appendChild(r)};
   row("حاشیه چپ",()=>ml,v=>ml=v);row("حاشیه راست",()=>mr,v=>mr=v)}
+// ===== AI for countries =====
+const warBy=new Map();let OC=[],AS=[],IA=[],aiG=[],aiM=[],tr=[];
+function aiInit(){aiG=cs.map(()=>200+Math.random()*300);aiM=cs.map(()=>10+Math.random()*10);tr=cs.map(()=>Math.random())}
+const friendly=(c,d)=>c===d||pactsL.some(p=>p.members.has(c)&&p.members.has(d)&&(p.type==="def"||p.type==="all"))||((c===me||d===me)&&(x=>allies.has(x)||defal.has(x)||pacts.has(x)||vassals.has(x))(c===me?d:c));
+function bfs(start,goal,pass,lim){const q=[start],prev=new Map([[start,-1]]);let h=0;
+  while(h<q.length&&q.length<lim){const u=q[h++];for(const v of provs[u].nb){if(prev.has(v))continue;
+    if(goal(v)){prev.set(v,u);const p=[v];while(prev.get(p[0])!==start)p.unshift(prev.get(p[0]));p.unshift(start);return p}
+    if(pass(v)){prev.set(v,u);q.push(v)}}}
+  return null}
+function defAt(v,c,AP){let s=0;for(const x of AP.get(v)||[])if(x.c!==c&&x.n>0&&(atWar(x.c,c)||atWar(owner[v],c)&&x.c===owner[v]))s+=x.n;return s*defF(v)}
+function aiDay(){
+  OC=new Array(cs.length).fill(0);for(let i=0;i<owner.length;i++)OC[owner[i]]++;
+  AS=new Array(cs.length).fill(0);const AP=new Map();
+  for(const a of armies){AS[a.c]+=a.n;if(!a.sea){let l=AP.get(a.prov);if(!l)AP.set(a.prov,l=[]);l.push(a)}}
+  IA=cs.map((c,i)=>(3+OC[i]*.4)*(unrest[i]>0?.6:1));
+  for(const i of bp){const o=owner[i];if(B[i])for(const id of B[i])IA[o]+=(BI[id].inc||0)}
+  for(let c=0;c<cs.length;c++)if(c!==me&&OC[c]>0){aiG[c]+=IA[c];aiM[c]+=.3+OC[c]*.02}
+  armies=armies.filter(a=>OC[a.c]>0||a.c===me);
+  wars.forEach((v,k)=>{const [x,y]=k.split("-").map(Number);
+    if(OC[x]===0||OC[y]===0){endWar(k);return}
+    if(x===me||y===me){offerCheck(k,x===me?y:x);return}
+    if(day-v>40&&Math.random()<.04)endWar(k)});
+  for(let c=0;c<cs.length;c++){if(c===me||OC[c]===0||(c+day)%5)continue;aiAct(c,AP)}}
+function aiAct(c,AP){
+  const mine=[];for(let i=0;i<owner.length;i++)if(owner[i]===c)mine.push(i);
+  const cap=owner[cs[c].cap]===c?cs[c].cap:mine[0];
+  let wc=0;wars.forEach((v,k)=>{const [x,y]=k.split("-").map(Number);if(x===c||y===c)wc++});
+  if(wc<(day>120?2:1)&&tr[c]>.5&&Math.random()<.12&&day>30){
+    const seen=new Set();let best=-1,bs=1e9;
+    for(const i of mine)for(const n of provs[i].nb){const d=owner[n];if(d===c||seen.has(d))continue;seen.add(d);
+      if(friendly(c,d)||atWar(c,d))continue;if(d===me&&(day<300||op[c]>=30||allies.has(c)))continue;
+      if(AS[d]<AS[c]*(d===me?.5:.6)&&AS[d]<bs){bs=AS[d];best=d}}
+    if(best>=0){declareWar(c,best,c);wc++;if(best===me){ch(c,-30);toast(cs[c].name+" به تو اعلام جنگ کرد!")}}}
+  const lim=20+OC[c]*3;let k=0;
+  while(k++<3&&AS[c]<lim&&aiM[c]>=1){const r=Math.random(),u=r<.6?UNI.inf:r<.75?UNI.mg:r<.9?UNI.tank:UNI.art;
+    if(aiG[c]<u[3])break;aiG[c]-=u[3];aiM[c]-=1;AS[c]+=1;
+    let l=AP.get(cap);if(!l)AP.set(cap,l=[]);let e=l.find(a=>a.c===c&&a.dest<0&&a.n>0);
+    if(!e){e={c,n:0,p:1,prov:cap,x:provs[cap].cx,y:provs[cap].cy,dest:-1,rect:null,comp:{},path:[],sea:false,mv:false,tgt:-1};armies.push(e);l.push(e)}
+    e.comp[u[1]]=(e.comp[u[1]]||0)+1;recalc(e)}
+  if(aiG[c]>=160&&Math.random()<.5){
+    const p=mine[Math.random()*mine.length|0],av=BD.filter(b=>(!b.cap||p===cs[c].cap)&&(!b.coast||provs[p].coast)&&!(B[p]&&B[p].has(b.id))&&!queue.some(q=>q.p===p&&q.id===b.id)&&b.c<=aiG[c]);
+    if(av.length){const b=av[Math.random()*av.length|0];aiG[c]-=b.c;queue.push({p,id:b.id,left:b.d,tot:b.d})}}
+  let m=0;
+  for(const a of armies){if(a.c!==c||a.sea||a.dest>=0||a.n<=0||m>=3)continue;
+    const l=AP.get(a.prov)||[];
+    for(const x of l.slice())if(x!==a&&x.c===c&&x.dest<0&&x.n>0){for(const u in x.comp)a.comp[u]=(a.comp[u]||0)+x.comp[u];x.n=0;x.comp={};l.splice(l.indexOf(x),1)}
+    recalc(a);const o=owner[a.prov];let path=null;
+    if(o!==c&&!atWar(o,c)&&!access.has(o+">"+c))path=bfs(a.prov,v=>owner[v]===c,v=>true,400);
+    else if(wc>0&&a.n>=3)path=bfs(a.prov,v=>atWar(owner[v],c)&&a.n>defAt(v,c,AP)*1.15,v=>owner[v]===c,500);
+    if(path&&path.length>1){a.path=path.slice(2);a.dest=path[1];m++}}}
+function openCen(t,c){const e=$("cen");e.style.display="block";e.innerHTML="<div class='hd'>"+t+"<small>"+cs[c].name+"</small><i>X</i></div>";e.querySelector("i").onclick=()=>e.style.display="none";
+  e.appendChild(div("bd","<div style='text-align:center;padding:14px;color:#cfd6e4'>این بخش بعداً فعال می‌شود.</div>"))}
+// ===== war score, war progress, shields, white peace =====
+const pa=new Float64Array(provs.length),wdata=new Map();
+(function(){D.P.forEach((q,i)=>{let tot=0,ls=0,n=0;for(const r of q[2]){let x=0,y=0;const xs=[],ys=[];for(let k=0;k<r.length;k+=2){x+=r[k];y+=r[k+1];xs.push(x/S);ys.push(y/S)}
+  let s=0;for(let k=0;k<xs.length;k++){const k2=(k+1)%xs.length;s+=xs[k]*ys[k2]-xs[k2]*ys[k]}tot+=Math.abs(s)/2;ls+=ys[0];n++}
+  pa[i]=tot*Math.cos((n?ls/n:0)*Math.PI/180)})})();
+function ws(i){let v=.5+Math.min(5.5,.35*Math.sqrt(pa[i]));if(cs[provs[i].c].cap===i)v+=3;
+  if(B[i])for(const id of B[i]){const b=BI[id];v+=.4*b.c/100+1.5*(b.inc||0)}
+  return Math.max(.5,Math.min(50,v))}
+function getW(k){let d=wdata.get(k);if(!d){const [a,b]=k.split("-").map(Number),sa=[],sb=[];for(let i=0;i<owner.length;i++){if(owner[i]===a)sa.push(i);else if(owner[i]===b)sb.push(i)}d={a,b,sa,sb,last:-99,cool:0};wdata.set(k,d)}return d}
+function declareWar(a,b,by){const k=wk(a,b);if(wars.has(k))return;wars.set(k,day);if(by!=null)warBy.set(k,by);wdata.delete(k);getW(k)}
+function endWar(k){wars.delete(k);warBy.delete(k);wdata.delete(k)}
+function wprog(k,side){const d=getW(k),lst=side===d.a?d.sb:d.sa;let t=0,h=0;for(const i of lst){const w=ws(i);t+=w;if(owner[i]===side)h+=w}return t?h/t*100:0}
+let shk="";
+function shieldsUpdate(){if(me<0)return;const e=$("wsh"),items=[];
+  wars.forEach((v,k)=>{const [x,y]=k.split("-").map(Number);if(x===me||y===me){const c=x===me?y:x;items.push([c,wprog(k,me)-wprog(k,c)])}});
+  const key=items.map(q=>q[0]+":"+Math.round(q[1])).join("|");if(key===shk)return;shk=key;
+  if(document.body)document.body.classList.toggle("hasw",items.length>0);
+  e.innerHTML="";for(const [c,net] of items){const g2=net>=0,s=div("sh","<div class='si'><div class='sf'></div><div class='sb'><i style='width:"+Math.min(100,Math.abs(net))+"%;background:"+(g2?"#3fae5a":"#c0392e")+"'></i></div><div class='sp' style='color:"+(g2?"#7fd68f":"#ff8f84")+"'>"+Math.round(Math.abs(net))+"٪</div></div>",()=>openDip(c));
+    s.querySelector(".sf").appendChild(flagEl(c));e.appendChild(s)}}
+function openConfirm(text,yes){const e=$("cf");e.style.display="block";
+  e.innerHTML="<div class='hd'>تأیید<i>X</i></div><div class='bd'><div style='text-align:center;padding:8px;font-size:14px;color:#e8e4d6'>"+text+"</div></div>";
+  e.querySelector("i").onclick=()=>e.style.display="none";
+  const r=div("srow","<div class='cell c on'>بله</div><div class='cell c'>خیر</div>");r.children[0].onclick=()=>{e.style.display="none";yes()};r.children[1].onclick=()=>e.style.display="none";e.appendChild(r)}
+function openWP(c){const e=$("wp"),k=wk(me,c),a=wprog(k,me),b=wprog(k,c),net=a-b,d=getW(k);e.style.display="block";
+  e.innerHTML="<div class='hd'>صلح سفید<small>"+cs[c].name+"</small><i>X</i></div>";e.querySelector("i").onclick=()=>e.style.display="none";
+  const row=div("wpr","<div class='wpf'><div class='f1'></div>"+cs[me].name+"<br><b style='color:#7fd68f;font-weight:normal'>"+Math.round(a)+"٪</b></div><div class='wpf'><div class='f2'></div>"+cs[c].name+"<br><b style='color:#ff8f84;font-weight:normal'>"+Math.round(b)+"٪</b></div>");
+  row.querySelector(".f1").appendChild(flagEl(me));row.querySelector(".f2").appendChild(flagEl(c));e.appendChild(row);
+  e.appendChild(div("wpb","<i style='left:"+Math.max(0,Math.min(100,50+net/2))+"%'></i>"));
+  e.appendChild(div("bd","<div style='text-align:center;font-size:14px;color:"+(net>=0?"#7fd68f":"#ff8f84")+"'>"+(net>=0?"+":"−")+Math.round(Math.abs(net))+"٪ "+(net>=0?"به نفع تو":"به نفع دشمن")+"</div>"));
+  if(net>=30){const r=div("srow","<div class='cell c on'>درخواست صلح سفید</div>");
+    r.firstChild.onclick=()=>{if(day<d.cool){toast("هنوز آماده نیستند؛ چند روز بعد دوباره امتحان کن");return}
+      openConfirm("آیا مطمئنید قربان؟",()=>{const p=Math.max(.15,Math.min(.9,.25+net/100+(armyOf(c)<myArmy()?.1:-.1)));
+        if(Math.random()<p){endWar(k);e.style.display="none";toast("صلح سفید پذیرفته شد؛ جنگ بدون پیروزی پایان یافت");if($("dip").style.display==="block")openDip(c)}
+        else{d.cool=day+10;toast(cs[c].name+" صلح سفید را رد کرد؛ جنگ ادامه دارد")}})};e.appendChild(r)}
+  else e.appendChild(div("bd","<div style='text-align:center'>برای درخواست صلح سفید باید حداقل ۳۰٪ برتری داشته باشی.</div>"))}
+let offerOpen=false,wasRun=false;
+function offerWP(c,k){offerOpen=true;wasRun=running;running=false;const e=$("ofr");e.style.display="block";
+  e.innerHTML="<div class='hd'>درخواست صلح سفید<small>"+cs[c].name+"</small><i>X</i></div>";
+  const done=acc=>{e.style.display="none";offerOpen=false;getW(k).last=day;if(acc){endWar(k);toast("صلح سفید پذیرفته شد؛ جنگ پایان یافت")}else toast("درخواست رد شد؛ جنگ ادامه دارد");running=wasRun;dirty=1};
+  e.querySelector("i").onclick=()=>done(false);
+  const fl=div("wpr","<div class='wpf'><div class='f1'></div>"+cs[c].name+"</div>");fl.querySelector(".f1").appendChild(flagEl(c));e.appendChild(fl);
+  e.appendChild(div("bd","<div style='text-align:center;padding:4px 10px;color:#e8e4d6'>قربان، کشور متخاصم "+cs[c].name+" درخواست صلح سفید داده است. آیا قبول می‌کنید؟<br><span style='color:#8b97ad'>در صورت قبول، جنگ بدون پیروزی برای هیچ‌کس پایان می‌یابد.</span></div>"));
+  const r=div("srow","<div class='cell c on'>قبول</div><div class='cell c'>رد</div>");r.children[0].onclick=()=>done(true);r.children[1].onclick=()=>done(false);e.appendChild(r)}
+function offerCheck(k,c){if(offerOpen)return;const d=getW(k);if(day-d.last<30)return;if(wprog(k,c)-wprog(k,me)>=30&&Math.random()<.15)offerWP(c,k)}
 // ---- input ----
 const ptr=new Map();let moved=0,pd=0;
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX*dpr,e.clientY*dpr]);moved=0;pd=0;
@@ -609,6 +737,7 @@ $("bRes").onclick=openRes;$("bDip").onclick=()=>openDip(sel>=0?owner[sel]:me);$(
 $("bLaw").onclick=()=>toast("تصمیم‌ها: به‌زودی");$("bEco").onclick=()=>toast("درآمد روزانه: "+incomeOf(me).toFixed(2)+" طلا");
 $("bxG").onclick=()=>$("bEco").onclick();$("bxM").onclick=openLand;$("bxR").onclick=openRes;$("bxC").onclick=()=>toast("فرهنگ: "+Math.floor(cpt));$("bxD").onclick=()=>openDip(me);
 $("bPact").onclick=openPact;$("bSet").onclick=openSet;$("t1").onclick=openSet;
+{const _p=$("play").onclick;$("play").onclick=()=>{if(sel>=0)aiInit();_p()}}
 loadM();
 addEventListener("resize",fit);
 fit();chooseCountry(cs.findIndex(c=>c.a2==="IR"));$("ld").style.display="none";ui();requestAnimationFrame(loop);
